@@ -1,5 +1,131 @@
 [
   {
+    "id": "kza-2026-11-21-1",
+    "datum": "2026-11-21",
+    "soort": "kantine-zaterdag",
+    "tijd": "08:45 - 12:00",
+    "namen": [
+      "Ouder van Levi Klijnsma"
+    ]
+  },
+  {
+    "id": "kza-2026-11-21-2",
+    "datum": "2026-11-21",
+    "soort": "kantine-zaterdag",
+    "tijd": "09:30 - 13:00",
+    "namen": [
+      "Ouder van Tycho Jonker"
+    ]
+  },
+  {
+    "id": "kza-2026-11-21-3",
+    "datum": "2026-11-21",
+    "soort": "kantine-zaterdag",
+    "tijd": "10:30 - 15:00",
+    "namen": [
+      "Ouder van Lars van Splunteren"
+    ]
+  },
+  {
+    "id": "kza-2026-11-28-1",
+    "datum": "2026-11-28",
+    "soort": "kantine-zaterdag",
+    "tijd": "08:00 - 12:00",
+    "namen": [
+      "Ouder van Klaas Lenting"
+    ]
+  },
+  {
+    "id": "kza-2026-11-28-2",
+    "datum": "2026-11-28",
+    "soort": "kantine-zaterdag",
+    "tijd": "08:45 - 12:30",
+    "namen": [
+      "Ouder van Julia Landesbergen"
+    ]
+  },
+  {
+    "id": "kza-2026-11-28-3",
+    "datum": "2026-11-28",
+    "soort": "kantine-zaterdag",
+    "tijd": "10:30 - 15:00",
+    "namen": [
+      "Ouder van Yelmer Koning"
+    ]
+  },
+  {
+    "id": "kza-2026-12-05-1",
+    "datum": "2026-12-05",
+    "soort": "kantine-zaterdag",
+    "tijd": "08:45 - 12:00",
+    "namen": [
+      "Ouder van Stijn van der Oord"
+    ]
+  },
+  {
+    "id": "kza-2026-12-05-2",
+    "datum": "2026-12-05",
+    "soort": "kantine-zaterdag",
+    "tijd": "09:30 - 13:00",
+    "namen": [
+      "Ouder van Jasmijn Blokker"
+    ]
+  },
+  {
+    "id": "kza-2026-12-12-1",
+    "datum": "2026-12-12",
+    "soort": "kantine-zaterdag",
+    "tijd": "09:30 - 12:30",
+    "namen": [
+      "Ouder van Dean Stet"
+    ]
+  },
+  {
+    "id": "kza-2026-12-12-2",
+    "datum": "2026-12-12",
+    "soort": "kantine-zaterdag",
+    "tijd": "11:00 - 15:30",
+    "namen": [
+      "Ouder van Maurice Koning"
+    ]
+  },
+  {
+    "id": "bd-2026-11-21",
+    "datum": "2026-11-21",
+    "soort": "bestuursdienst",
+    "tijd": "08:45 - 15:00",
+    "namen": [
+      "Rory de Vos"
+    ]
+  },
+  {
+    "id": "bd-2026-11-28",
+    "datum": "2026-11-28",
+    "soort": "bestuursdienst",
+    "tijd": "08:00 - 15:00",
+    "namen": [
+      "Marjolein Siebeling"
+    ]
+  },
+  {
+    "id": "bd-2026-12-05",
+    "datum": "2026-12-05",
+    "soort": "bestuursdienst",
+    "tijd": "08:45 - 13:00",
+    "namen": [
+      "Ralph Mul"
+    ]
+  },
+  {
+    "id": "bd-2026-12-12",
+    "datum": "2026-12-12",
+    "soort": "bestuursdienst",
+    "tijd": "09:00 - 15:30",
+    "namen": [
+      "Brigitte v/d Leij"
+    ]
+  },
+  {
     "id": "kzo-2026-10-11-09-jo19",
     "datum": "2026-10-11",
     "soort": "kantine-zondag",

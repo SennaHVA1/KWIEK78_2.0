@@ -4,7 +4,7 @@
  *
  * Op de oude site was dit een pagina met een knop naar een PDF. Nu staat het
  * rooster gewoon op de pagina, een blok per soort dienst. Een soort zonder
- * aangeleverd rooster (nu kantine zaterdag en bestuursdienst) valt weg.
+ * aangeleverd rooster valt weg.
  *
  * Onder 640 pixels valt de tabel uit elkaar in kaarten. Dat is bewust: een
  * tabel van vier kolommen die je horizontaal moet schuiven is op een telefoon
@@ -32,7 +32,7 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
 
 <Basis
   titel="Vrijwillige diensten"
-  omschrijving="Het dienstenrooster van v.v. Kwiek '78: kantinedienst op zondag en schoonmaak op maandag."
+  omschrijving="Het dienstenrooster van v.v. Kwiek '78: kantinedienst op zaterdag en zondag, bestuursdienst en schoonmaak op maandag."
 >
   <Paginakop
     foto="/images/club/kantine-vol.webp"
@@ -117,11 +117,13 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
           <div class="lopende-tekst">
             <p>
               Ruil onderling en geef daarna even door wie het overneemt. Zo blijft het rooster kloppen
-              en staat er altijd iemand achter de bar.
+              en staat er altijd iemand achter de bar. Op zaterdag geef je de ruil door aan de
+              bestuursdienst van die dag.
             </p>
             <p>
               Kom je er niet uit, dan lost {coordinator ? coordinator.naam : 'de vrijwilligerscoordinator'} het op.
               Alleen niet komen opdagen is geen optie: dan staat er iemand in zijn eentje.
+              Wie niet komt, krijgt van de vereniging een boete van 50 euro.
             </p>
           </div>
           <div class="ruilen-knoppen">

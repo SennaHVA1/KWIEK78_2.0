@@ -253,7 +253,7 @@ export type Dienst = {
   soort: DienstSoort;
   /** Bijvoorbeeld "09:00 - 13:00". */
   tijd: string;
-  /** Het team dat de dienst levert, bij de kantinedienst op zondag. */
+  /** Het team dat de dienst levert, bij de kantinedienst op zondag. Op zaterdag staat er geen team maar "Ouder van ...". */
   team?: string;
   namen: string[];
 };

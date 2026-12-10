@@ -10,7 +10,7 @@
  * tabel van vier kolommen die je horizontaal moet schuiven is op een telefoon
  * onbruikbaar, en juist daar wordt dit rooster gecheckt.
  *
- * Standaard staan de komende zes weken open, met een knop voor het hele
+ * Standaard staan de komende drie maanden open, met een knop voor het hele
  * seizoen. Zonder JavaScript staat het volledige rooster er meteen: het
  * inkorten is een verbetering, geen voorwaarde.
  */
@@ -22,11 +22,13 @@ import { langeDatum, datumZonderDag } from '../lib/datum';
 const rooster = getDienstenrooster();
 const coordinator = getContactpersoon('Kantine');
 
-/* Grens tussen "komende weken" en "rest van het seizoen": zes weken vanaf nu. */
+/* Grens tussen "komende maanden" en "rest van het seizoen": drie maanden vanaf nu. */
 const vandaag = new Date().toISOString().slice(0, 10);
-const overZesWeken = new Date(Date.now() + 42 * 86400000).toISOString().slice(0, 10);
+const grens = new Date();
+grens.setMonth(grens.getMonth() + 3);
+const overDrieMaanden = grens.toISOString().slice(0, 10);
 
-const isKomend = (datum: string) => datum >= vandaag && datum <= overZesWeken;
+const isKomend = (datum: string) => datum >= vandaag && datum <= overDrieMaanden;
 const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
 ---
 
@@ -50,7 +52,7 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
         <p class="kolom-kicker">Periode</p>
         <div class="balk" data-diensten>
           <div class="balk-knoppen">
-            <button type="button" class="dienstknop is-gekozen" data-toon="komend">Komende zes weken</button>
+            <button type="button" class="dienstknop is-gekozen" data-toon="komend">Komende drie maanden</button>
             <button type="button" class="dienstknop" data-toon="alles">Hele seizoen</button>
           </div>
           <p class="balk-telling data" data-telling>{totaal} diensten in het seizoen</p>
@@ -66,7 +68,7 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
               <div>
                 <div class="roosterkop">
                   <h2 class="kop-sectie">{blok.label}</h2>
-                  <span class="merk merk--zacht">{komend} de komende zes weken</span>
+                  <span class="merk merk--zacht">{komend} de komende drie maanden</span>
                 </div>
 
                 <table class="rooster">
@@ -96,7 +98,7 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
                 </table>
 
                 <p class="rooster-leeg zacht" data-leeg hidden>
-                  Er staan de komende zes weken geen diensten van dit soort gepland.
+                  Er staan de komende drie maanden geen diensten van dit soort gepland.
                 </p>
               </div>
             </section>
@@ -258,10 +260,10 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
 
 <script>
   /**
-   * Rooster inkorten tot de komende zes weken, of alles tonen.
+   * Rooster inkorten tot de komende drie maanden, of alles tonen.
    *
    * Zonder JavaScript staat het volledige rooster op de pagina. Dit script
-   * kort het bij het laden in tot de komende weken, want dat is wat de meeste
+   * kort het bij het laden in tot de komende maanden, want dat is wat de meeste
    * mensen komen halen.
    */
   const balk = document.querySelector<HTMLElement>('[data-diensten]');
@@ -291,7 +293,7 @@ const totaal = rooster.reduce((som, blok) => som + blok.diensten.length, 0);
       const zichtbaar = alleRijen.filter((rij) => !rij.hidden).length;
       if (telling) {
         telling.textContent = kort
-          ? `${zichtbaar} diensten de komende zes weken`
+          ? `${zichtbaar} diensten de komende drie maanden`
           : `${alleRijen.length} diensten in het seizoen`;
       }
 

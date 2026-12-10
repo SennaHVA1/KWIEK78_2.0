@@ -474,5 +474,104 @@
       "Inge v/d Oord",
       "Ellen Koole"
     ]
+  },
+  {
+    "id": "sm-2027-01-11-ochtend",
+    "datum": "2027-01-11",
+    "soort": "schoonmaak",
+    "tijd": "Ochtend",
+    "namen": [
+      "Ouder van Arend Paul",
+      "Yamila Dekker",
+      "Josine de Hertog"
+    ]
+  },
+  {
+    "id": "sm-2027-01-11-avond",
+    "datum": "2027-01-11",
+    "soort": "schoonmaak",
+    "tijd": "Avond",
+    "namen": [
+      "Danielle de Kok",
+      "Ellen Koole",
+      "Ouder van Thomas Lurks"
+    ]
+  },
+  {
+    "id": "sm-2027-01-18",
+    "datum": "2027-01-18",
+    "soort": "schoonmaak",
+    "tijd": "Avond",
+    "namen": [
+      "Daisy Diepstra",
+      "Ouder van Dylan Workum",
+      "Willemijn Groot"
+    ]
+  },
+  {
+    "id": "sm-2027-01-25",
+    "datum": "2027-01-25",
+    "soort": "schoonmaak",
+    "tijd": "Avond",
+    "namen": [
+      "Femke Walta",
+      "Kirsten Snoek",
+      "Suzanne v/d Akker"
+    ]
+  },
+  {
+    "id": "sm-2027-02-01",
+    "datum": "2027-02-01",
+    "soort": "schoonmaak",
+    "tijd": "Ochtend",
+    "namen": [
+      "Matthijs Pronk",
+      "Inge v/d Oord",
+      "Nicole Tebbes"
+    ]
+  },
+  {
+    "id": "sm-2027-02-08",
+    "datum": "2027-02-08",
+    "soort": "schoonmaak",
+    "tijd": "Avond",
+    "namen": [
+      "Pieter Breebaart",
+      "Jitka Ursem",
+      "Ouder van Finn Hoeben"
+    ]
+  },
+  {
+    "id": "sm-2027-02-15",
+    "datum": "2027-02-15",
+    "soort": "schoonmaak",
+    "tijd": "Ochtend",
+    "namen": [
+      "Grainne van Woensel",
+      "Linda Blokdijk",
+      "Danielle Koeman"
+    ]
+  },
+  {
+    "id": "sm-2027-02-22",
+    "datum": "2027-02-22",
+    "soort": "schoonmaak",
+    "tijd": "Avond",
+    "namen": [
+      "Familie Pronk",
+      "Gea Kwantes",
+      "Brigit Bakels"
+    ]
+  },
+  {
+    "id": "sm-2027-03-01",
+    "datum": "2027-03-01",
+    "soort": "schoonmaak",
+    "tijd": "Avond",
+    "namen": [
+      "Ouder van Amir Hadifashandi",
+      "Daisy Diepstra",
+      "Willemijn Groot"
+    ]
   }
 ]

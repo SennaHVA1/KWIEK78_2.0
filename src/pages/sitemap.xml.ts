@@ -36,6 +36,7 @@ export const GET: APIRoute = ({ site }) => {
     { pad: '/club/informatiebulletin', prioriteit: 0.5, frequentie: 'monthly' },
     { pad: '/club/ereleden', prioriteit: 0.4, frequentie: 'yearly' },
     { pad: '/sponsoring', prioriteit: 0.7, frequentie: 'monthly' },
+    { pad: '/clubvan78', prioriteit: 0.7, frequentie: 'monthly' },
     { pad: '/contact', prioriteit: 0.7, frequentie: 'yearly' },
     { pad: '/privacyverklaring', prioriteit: 0.3, frequentie: 'yearly' },
     { pad: '/avg', prioriteit: 0.3, frequentie: 'yearly' },

@@ -335,6 +335,30 @@
       "breedte": 1800
     }
   ],
+  "/images/club/club-van-78-dugout.webp": [
+    {
+      "src": "/images/club/club-van-78-dugout-640w.webp",
+      "breedte": 640
+    },
+    {
+      "src": "/images/club/club-van-78-dugout-1200w.webp",
+      "breedte": 1200
+    },
+    {
+      "src": "/images/club/club-van-78-dugout.webp",
+      "breedte": 1500
+    }
+  ],
+  "/images/club/club-van-78-kantine.webp": [
+    {
+      "src": "/images/club/club-van-78-kantine-640w.webp",
+      "breedte": 640
+    },
+    {
+      "src": "/images/club/club-van-78-kantine.webp",
+      "breedte": 1100
+    }
+  ],
   "/images/club/clubhuis-training.webp": [
     {
       "src": "/images/club/clubhuis-training-640w.webp",

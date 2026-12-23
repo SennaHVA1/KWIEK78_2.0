@@ -34,3 +34,6 @@ public/images/nieuws/facebook/
 
 # Lokale cache van wrangler voor de herbouw-worker.
 .wrangler/
+
+# Lokale geheimen voor de Pages Functions (Resend, ontvangers).
+.dev.vars

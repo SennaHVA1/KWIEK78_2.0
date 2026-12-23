@@ -88,10 +88,11 @@ export const MENU: Menu_groep[] = [
     label: 'Sponsoring',
     href: '/sponsoring',
     kinderen: [
-      { label: 'Sponsor worden', href: '/sponsoring', omschrijving: "Bedrijven, Club van '78 en All Stars" },
+      { label: 'Sponsor worden', href: '/sponsoring', omschrijving: "Bedrijven en All Stars" },
       { label: 'Minutenspel', href: '/club/minutenspel', omschrijving: '25 euro voor een minuut' },
     ],
   },
+  { label: "Club van '78", href: '/clubvan78' },
   { label: 'Clubwinkel', href: CLUBGEGEVENS.clubwinkel, extern: true },
   { label: 'Contact', href: '/contact' },
 ];
@@ -104,6 +105,7 @@ export const SNELLE_LINKS: Menu_item[] = [
   { label: 'Vrijwillige diensten', href: '/vrijwillige-diensten' },
   { label: 'Lid worden', href: '/club/lid-worden' },
   { label: 'Sponsoring', href: '/sponsoring' },
+  { label: "Club van '78", href: '/clubvan78' },
   { label: 'Clubwinkel', href: CLUBGEGEVENS.clubwinkel, extern: true },
   { label: 'Contact', href: '/contact' },
 ];

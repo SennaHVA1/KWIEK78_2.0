@@ -1,0 +1,703 @@
+---
+/**
+ * De Club van '78. Een eigen vereniging binnen Kwiek, met een eigen bestuur,
+ * en daarom een eigen pagina in plaats van een blok onder Sponsoring.
+ *
+ * De tekst en de cijfers komen van het bestuur van de Club van '78.
+ *
+ * LET OP: het adres /clubvan78 en het id "lid-worden" staan in de QR-code van
+ * de club (https://www.kwiek78.nl/clubvan78/#lid-worden). Niet wijzigen.
+ *
+ * Het formulier gaat naar functions/api/clubvan78.ts. Het staat aan zodra
+ * PUBLIC_TURNSTILE_SITEKEY bij de build is ingevuld.
+ */
+import Basis from '../layouts/Basis.astro';
+import Paginakop from '../components/Paginakop.astro';
+import Foto from '../components/Foto.astro';
+
+const TURNSTILE_SITEKEY: string | undefined = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || undefined;
+const BESTUUR = 'bestuur@clubvan78.nl';
+
+/* Het nieuwsblok verdwijnt vanzelf bij de eerste build na de vergadering. */
+const toonVergadering = new Date() < new Date('2027-02-13T00:00:00+01:00');
+
+const werkwijze = [
+  {
+    kop: 'De bijdrage',
+    tekst: '€ 78 per jaar, in één keer afgeschreven eind november. Je vult één keer een machtiging in en daarna loopt het vanzelf. Iedereen betaalt hetzelfde bedrag, van buurman tot bedrijf.',
+  },
+  {
+    kop: 'De voorstellen',
+    tekst: "Voorstellen komen van het bestuur van Kwiek '78, van de jeugdcommissie en van de leden zelf. Iedereen mag het hele jaar door iets indienen, groot of klein. Niets is te gek.",
+  },
+  {
+    kop: 'De jaarvergadering',
+    tekst: 'Elk jaar in februari in de kantine. Voorstellen worden kort toegelicht, daarna stemt iedereen. Het eerste drankje is van het bestuur en aan de bar wordt het meestal laat.',
+  },
+];
+
+const cijfers = [
+  { getal: '€ 117.910', uitleg: 'Betaald aan de club sinds 2006' },
+  { getal: '77', uitleg: 'Leden op dit moment' },
+  { getal: '20 jaar', uitleg: 'Onafgebroken, sinds januari 2006' },
+  { getal: '93 cent', uitleg: 'Van elke euro naar de club' },
+];
+
+const projecten: [string, string, string][] = [
+  ['2006–2007', 'Dug-outs langs het hoofdveld', '5.032,40'],
+  ['2007–2008', 'De tribune', '4.336,84'],
+  ['2008–2009', 'Het pannaveld', '6.429,17'],
+  ['2009–2010', 'Meubilair voor de kantine', '6.880,38'],
+  ['2010–2011', 'Kuipstoeltjes en vlaggen', '1.438,53'],
+  ['2011–2012', 'Overkapping, speeltuin en een donatie aan de jeugd', '15.074,90'],
+  ['2012–2013', 'Geluidsinstallatie, kar achter de trekker en lijnentrekmachine', '6.774,20'],
+  ['2014–2015', 'De verbouwing van de toiletgroep', '15.100,00'],
+  ['2015–2016', 'Zonnepanelen', '7.560,60'],
+  ['2016–2017', 'Dubbelglas, jeugdscheidsrechters en vlaggen', '6.010,64'],
+  ['2017–2018', 'Zonnepanelen, garderobe en pinsysteem', '6.963,58'],
+  ['2018–2019', 'Ledverlichting, vaatwasser en pannakooi', '5.257,22'],
+  ['2019–2020', 'Warm water in kantine en kleedkamers', '6.700,00'],
+  ['2022–2023', 'Pupillendoelen, hogedrukreiniger, oefenmateriaal, een spelmiddag en een buitendeur', '9.106,95'],
+  ['2023–2024', 'Printerterminals, kastenwand, ronde tafel met clublogo en Kwiek Inside', '4.315,81'],
+  ['2024–2025', 'Softshelljasjes voor de jeugd, poorthuisje, voetballen en een nieuwjaarsborrel', '4.312,05'],
+  ['2025–2026', "De nieuwjaarsborrel van Kwiek '78", '300,00'],
+  ['2026', 'Twee jeugddoelen, gereedschap, naambordjes voor de ereleden en een schrobmachine', '5.701,41'],
+];
+const kolommen = [projecten.slice(0, 9), projecten.slice(9)];
+
+const ereleden = [
+  {
+    sinds: 'Erelid sinds februari 2023',
+    naam: 'Martijn Smit',
+    tekst: 'Secretaris van 2006 tot 2014 en opnieuw van 2016 tot 2023. Daartussen juridisch adviseur van het bestuur.',
+  },
+  {
+    sinds: 'Erelid sinds februari 2026',
+    naam: 'Gerard Tammer',
+    tekst: 'Twintig jaar penningmeester, vanaf de oprichting in 2006 tot de ledenvergadering van 2026.',
+  },
+];
+
+const bestuur = [
+  { rol: 'Voorzitter', naam: 'Jack Haex' },
+  { rol: 'Secretaris', naam: 'Frank Bakker' },
+  { rol: 'Penningmeester', naam: 'Bart Imming' },
+];
+
+const besturen = [
+  ['2006–2014', 'Frank Imming', 'Martijn Smit', 'Gerard Tammer'],
+  ['2014–2016', 'Jack Haex', 'Donny de Vos', 'Gerard Tammer'],
+  ['2016–2023', 'Jack Haex', 'Martijn Smit', 'Gerard Tammer'],
+  ['2023–2026', 'Jack Haex', 'Frank Bakker', 'Gerard Tammer'],
+  ['vanaf 2026', 'Jack Haex', 'Frank Bakker', 'Bart Imming'],
+];
+---
+
+<Basis
+  titel="Club van '78"
+  omschrijving="De Club van '78 is geen sponsorclub maar een ledenclub: 77 mensen leggen elk jaar € 78 in en stemmen samen over wat Kwiek '78 ervan krijgt."
+  afbeelding="/images/club/club-van-78-dugout.webp"
+>
+  <Paginakop
+    foto="/images/club/club-van-78-dugout.webp"
+    fotoPositie="center 55%"
+    kicker="Geen sponsors, maar leden"
+    titel="Club van '78"
+    intro="77 mensen die Kwiek '78 een warm hart toedragen leggen elk jaar € 78 in en bepalen samen waar dat geld binnen de vereniging naartoe gaat. Iedereen heeft daarin één stem."
+  >
+    <p class="kop-knop"><a class="knop knop--primair" href="#lid-worden">Word lid voor € 78 per jaar</a></p>
+  </Paginakop>
+
+  <section class="vlak-wit sectie">
+    <div class="omhulsel">
+      {toonVergadering && (
+        <div class="nieuws">
+          <div>
+            <p class="label">Het laatste nieuws</p>
+            <h2 class="nieuws-kop">Jaarvergadering 2027</h2>
+            <p>
+              De jaarvergadering is op <strong>vrijdag 12 februari 2027</strong>, 19:30 uur in de
+              kantine. Daar stellen de leden vast welke projecten de Club van '78 dit jaar betaalt.
+              Wie vóór 5 februari lid wordt, mag meestemmen. Het eerste drankje is van het bestuur.
+            </p>
+          </div>
+          <a class="knop knop--zwart" href="#lid-worden">Meld je aan</a>
+        </div>
+      )}
+
+      <h2 class="kop-sectie">Hoe het begon</h2>
+      <p class="lead">
+        Een idee aan de bar in 2005. Inmiddels twintig jaar oud, 77 leden sterk en nog altijd
+        dezelfde afspraak: iedereen legt evenveel in.
+      </p>
+      <div class="duo">
+        <div class="lopende-tekst">
+          <p>
+            Ergens in 2005 ontstond aan de bar in het clubgebouw het idee voor een soort 'vrienden
+            van de club'. De aanwezigen wilden de vereniging steunen met een jaarlijks bedrag van
+            € 78. Waarom geen € 100? Omdat we het bij Kwiek '78 nu eenmaal altijd een beetje
+            anders doen.
+          </p>
+          <p>
+            Op 27 januari 2006 zag de Club van '78 officieel het levenslicht, met Frank, Martijn en
+            Gerard als bestuur. Gerard was twintig jaar penningmeester en gaf de sleutel van de
+            schatkist door aan Bart, die samen met Frank en Jack het huidige bestuur vormt.
+          </p>
+          <p>
+            Inmiddels telt de club 77 leden. Samen hebben zij sinds 2006 bijna € 118.000 aan de
+            vereniging besteed, van dug-outs en een pannaveld tot zonnepanelen, warm water in de
+            kleedkamers en doelen voor de jeugd.
+          </p>
+          <p>
+            Het eerste project was meteen zichtbaar: de dug-outs langs het hoofdveld, in het
+            seizoen 2006-2007. Daarna volgden de tribune en het pannaveld. Alles wat sindsdien is
+            betaald staat hieronder, jaar voor jaar, met de bedragen zoals ze in de jaarrekening
+            staan.
+          </p>
+        </div>
+        <figure class="beeld">
+          <Foto
+            src="/images/club/club-van-78-kantine.webp"
+            alt="De kantine van Kwiek '78 met uitzicht op het veld"
+            ratio="3 / 2"
+          />
+          <figcaption>De kantine, ingericht met meubilair dat de leden in 2009 kozen</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="vlak-papier sectie">
+    <div class="omhulsel">
+      <h2 class="kop-sectie">Hoe het werkt</h2>
+      <p class="lead">
+        Iedereen legt hetzelfde bedrag in en iedereen heeft één stem. Het bestuur beheert het geld,
+        maar beslist er niet over: dat doen de leden.
+      </p>
+      <ul class="kaarten kaarten--drie">
+        {werkwijze.map((stap) => (
+          <li class="kaart">
+            <h3 class="kop-s">{stap.kop}</h3>
+            <p>{stap.tekst}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="vlak-wit sectie">
+    <div class="omhulsel">
+      <h2 class="kop-sectie">Twintig jaar, bijna € 118.000</h2>
+      <p class="lead">
+        Van grote projecten tot kleine. De leden kiezen vooral voor verduurzaming van de vereniging
+        en voor alles wat met de jeugd te maken heeft.
+      </p>
+
+      <ul class="cijfers">
+        {cijfers.map((cijfer) => (
+          <li>
+            <span class="cijfer-getal">{cijfer.getal}</span>
+            <span class="cijfer-uitleg">{cijfer.uitleg}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="projecten">
+        {kolommen.map((kolom) => (
+          <table class="bedragen">
+            <thead class="alleen-schermlezer">
+              <tr><th scope="col">Periode</th><th scope="col">Project</th><th scope="col">Bedrag</th></tr>
+            </thead>
+            <tbody>
+              {kolom.map(([jaar, wat, bedrag]) => (
+                <tr>
+                  <td class="periode">{jaar}</td>
+                  <td>{wat}</td>
+                  <td class="bedrag">€ {bedrag}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
+      <p class="totaal">
+        <span>Totaal besteed sinds de oprichting in 2006</span>
+        <span class="bedrag">€ 117.910,47</span>
+      </p>
+
+      <div class="duo duo--verantwoording">
+        <div class="lopende-tekst">
+          <p>
+            Sinds 2006 is er € 132.743,10 aan contributie binnengekomen. Daarvan is € 117.910,47 al
+            betaald aan Kwiek '78 en staat € 6.000,00 vast opzij in twee potjes. Samen
+            € 123.910,47, oftewel <strong>ruim 93 cent van elke euro</strong> die ooit is ingelegd.
+          </p>
+          <p>
+            Van wat er dan nog over is, ligt het grootste deel klaar voor de projecten van dit en
+            volgend jaar. Ongeveer vier cent per euro ging in twintig jaar op aan de vereniging
+            zelf: bankkosten, drukwerk en postzegels. Verder niets. Er is geen bestuursvergoeding,
+            geen kantoor en geen eigen website die geld kost.
+          </p>
+          <p>
+            Alles staat elk jaar tot op de cent in de jaarrekening, met alle bonnen erbij. Twee
+            leden vormen de kascommissie en controleren de jaarrekening vóór de vergadering.
+          </p>
+        </div>
+        <div class="potjes">
+          <h3 class="kop-s">Wat er vast opzij staat</h3>
+          <p class="potjes-datum">Per 10 november 2026</p>
+          <p>
+            Niet alles gaat meteen de deur uit. Deze twee potjes blijven staan tot de
+            ledenvergadering besluit dat ze worden aangesproken.
+          </p>
+          <table class="bedragen">
+            <tbody>
+              <tr>
+                <td>Jubileumpot<small>Voor het vijftigjarig bestaan van Kwiek '78 in 2028</small></td>
+                <td class="bedrag">€ 3.000,00</td>
+              </tr>
+              <tr>
+                <td>Calamiteiten<small>Alleen in overleg met het bestuur van Kwiek '78</small></td>
+                <td class="bedrag">€ 3.000,00</td>
+              </tr>
+              <tr class="som"><td>Samen</td><td class="bedrag">€ 6.000,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="baan" aria-hidden="true"></div>
+
+  <section class="vlak-papier sectie" id="lid-worden">
+    <div class="omhulsel">
+      <h2 class="kop-sectie">Lid worden</h2>
+      <p class="lead">
+        € 78 per jaar en je bent er in februari bij: stemrecht, een plek aan tafel en het eerste
+        drankje van het bestuur.
+      </p>
+
+      <div class="aanmelden">
+        <aside class="ledenkaart vlak-zwart">
+          <img src="/images/logos/club-van-78.svg" alt="Club van '78, sinds 2006" width="480" height="129" />
+          <ul>
+            <li>Eén keer een machtiging invullen, daarna loopt het vanzelf. Het bedrag wordt eind november afgeschreven.</li>
+            <li>Je krijgt stemrecht op de jaarvergadering en bepaalt mee waar het geld naartoe gaat. Opzeggen kan altijd.</li>
+            <li>Na het versturen krijg je een bevestiging per mail. Je lidnummer volgt van het bestuur, bedrijven krijgen ook een factuur.</li>
+          </ul>
+          <div class="qr">
+            <img src="/images/club/club-van-78-qr.png" alt="QR-code naar dit formulier" width="420" height="420" loading="lazy" />
+            <span>Iemand anders ook lid maken? Laat deze code scannen.</span>
+          </div>
+        </aside>
+
+        <form class="formulier" data-clubvan78 data-actief={TURNSTILE_SITEKEY ? 'ja' : undefined} novalidate>
+          {!TURNSTILE_SITEKEY && (
+            <p class="formulier-melding">
+              Dit formulier is nog niet aangesloten en verstuurt niets. Aanmelden kan via
+              <a href={`mailto:${BESTUUR}`}>{BESTUUR}</a>.
+            </p>
+          )}
+
+          <fieldset>
+            <legend>Je gegevens</legend>
+            <div class="veldrij">
+              <div class="veld">
+                <label for="cv-soort">Particulier of bedrijf</label>
+                <select id="cv-soort" name="soort">
+                  <option>Particulier</option>
+                  <option>Bedrijf</option>
+                </select>
+              </div>
+              <div class="veld" data-bedrijf hidden>
+                <label for="cv-bedrijfsnaam">Bedrijfsnaam</label>
+                <input type="text" id="cv-bedrijfsnaam" name="bedrijfsnaam" maxlength="120" autocomplete="organization" />
+                <p class="veld-fout" data-fout hidden>Vul de bedrijfsnaam in.</p>
+              </div>
+            </div>
+            <div class="veldrij">
+              <div class="veld">
+                <label for="cv-naam">Naam</label>
+                <input type="text" id="cv-naam" name="naam" maxlength="100" autocomplete="name" required />
+                <p class="veld-fout" data-fout hidden>Vul je naam in.</p>
+              </div>
+              <div class="veld">
+                <label for="cv-adres">Adres</label>
+                <input type="text" id="cv-adres" name="adres" maxlength="150" autocomplete="street-address" required />
+                <p class="veld-fout" data-fout hidden>Vul een adres in.</p>
+              </div>
+            </div>
+            <div class="veldrij">
+              <div class="veld">
+                <label for="cv-postcode">Postcode</label>
+                <input type="text" id="cv-postcode" name="postcode" maxlength="12" autocomplete="postal-code" required />
+                <p class="veld-fout" data-fout hidden>Vul een postcode in.</p>
+              </div>
+              <div class="veld">
+                <label for="cv-woonplaats">Woonplaats</label>
+                <input type="text" id="cv-woonplaats" name="woonplaats" maxlength="80" autocomplete="address-level2" required />
+                <p class="veld-fout" data-fout hidden>Vul een woonplaats in.</p>
+              </div>
+            </div>
+            <div class="veldrij">
+              <div class="veld">
+                <label for="cv-email">E-mailadres</label>
+                <input type="email" id="cv-email" name="emailadres" maxlength="150" autocomplete="email" aria-describedby="cv-email-hulp" required />
+                <p class="veld-hulp" id="cv-email-hulp">Voor de factuur, de uitnodiging en de nieuwjaarsgroet.</p>
+                <p class="veld-fout" data-fout hidden>Vul een geldig e-mailadres in.</p>
+              </div>
+              <div class="veld">
+                <label for="cv-telefoon">Telefoon (niet verplicht)</label>
+                <input type="tel" id="cv-telefoon" name="telefoon" maxlength="30" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="veld">
+              <label for="cv-opmerking">Opmerking (niet verplicht)</label>
+              <textarea id="cv-opmerking" name="opmerking" rows="2" maxlength="2000"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Automatische incasso</legend>
+            <div class="veldrij">
+              <div class="veld">
+                <label for="cv-iban">IBAN</label>
+                <input type="text" id="cv-iban" name="iban" maxlength="45" autocomplete="off" spellcheck="false" placeholder="NL00 BANK 0000 0000 00" required />
+                <p class="veld-fout" data-fout hidden>Dit IBAN klopt niet. Kijk het nog eens na.</p>
+              </div>
+              <div class="veld">
+                <label for="cv-tenaamstelling">Ten name van (niet verplicht)</label>
+                <input type="text" id="cv-tenaamstelling" name="tenaamstelling" maxlength="100" autocomplete="off" aria-describedby="cv-tnv-hulp" />
+                <p class="veld-hulp" id="cv-tnv-hulp">Alleen als de rekening op een andere naam staat.</p>
+              </div>
+            </div>
+            <div class="veld akkoord">
+              <p class="mandaat">
+                Door te ondertekenen geeft u toestemming aan Vereniging Club van 78 om doorlopend
+                incasso-opdrachten te sturen naar uw bank om € 78 per jaar van uw rekening af te
+                schrijven, en aan uw bank om dat bedrag van uw rekening af te schrijven.
+                Incassant-ID NL18ZZZ371253030000.
+              </p>
+              <label class="vinkje">
+                <input type="checkbox" name="machtiging" value="ja" required />
+                <span>Ik machtig de Club van '78 voor de jaarlijkse contributie van € 78.</span>
+              </label>
+              <p class="veld-fout" data-fout hidden>Zonder machtiging kunnen we de aanmelding niet verwerken.</p>
+            </div>
+          </fieldset>
+
+          {/* Voor bots: mensen zien dit veld niet. */}
+          <input type="text" name="website" class="lokveld" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-language="nl"></div>}
+
+          <p class="formulier-melding" data-melding role="status" hidden></p>
+          <div><button type="submit" class="knop knop--primair">Aanmelding versturen</button></div>
+          <p class="veld-hulp">
+            Je gegevens gaan per e-mail naar het bestuur van de Club van '78. Als bewijs van de
+            machtiging sturen we de datum, de tijd en je IP-adres mee.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="baan" aria-hidden="true"></div>
+
+  <section class="vlak-wit sectie">
+    <div class="omhulsel">
+      <h2 class="kop-sectie">Ereleden</h2>
+      <p class="lead">Ereleden worden door de ledenvergadering benoemd, na jaren van inzet.</p>
+      <ul class="kaarten kaarten--twee">
+        {ereleden.map((lid) => (
+          <li class="kaart kaart--ere">
+            <p class="label">{lid.sinds}</p>
+            <h3 class="ere-naam">{lid.naam}</h3>
+            <p>{lid.tekst}</p>
+          </li>
+        ))}
+      </ul>
+      <blockquote class="citaat">
+        <p>“Gerard, als kersvers erelid, geeft een rondje bier voor de aanwezige leden.”</p>
+        <cite>Notulen ledenvergadering, 6 februari 2026</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="vlak-papier sectie">
+    <div class="omhulsel">
+      <h2 class="kop-sectie">Het bestuur</h2>
+      <p class="lead">
+        Drie mensen, geen vergaderclub. Zij beheren het geld, regelen de incasso en zorgen dat er in
+        februari iets te kiezen valt.
+      </p>
+      <ul class="kaarten kaarten--drie">
+        {bestuur.map((lid) => (
+          <li class="kaart kaart--wit">
+            <p class="label">{lid.rol}</p>
+            <h3 class="kop-s">{lid.naam}</h3>
+          </li>
+        ))}
+      </ul>
+      <p class="bestuur-mail">
+        Het bestuur is bereikbaar via <a href={`mailto:${BESTUUR}`}>{BESTUUR}</a>.
+      </p>
+
+      <h3 class="kop-s oprichting-kop">Sinds de oprichting</h3>
+      <div class="tabel-schuif">
+        <table class="tabel">
+          <thead>
+            <tr><th scope="col">Periode</th><th scope="col">Voorzitter</th><th scope="col">Secretaris</th><th scope="col">Penningmeester</th></tr>
+          </thead>
+          <tbody>
+            {besturen.map((rij) => <tr>{rij.map((cel) => <td>{cel}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="colofon">
+        Vereniging Club van 78, Avenhorn. Opgericht 27 januari 2006. Handelsregister Hoorn 37125303.
+      </p>
+    </div>
+  </section>
+
+  {TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Basis>
+
+<style>
+  .kop-knop { margin-top: 1.5rem; }
+
+  .lead {
+    max-width: 62ch;
+    margin-block: 0.75rem 2rem;
+    font-size: var(--text-groot);
+    line-height: 1.5;
+    color: var(--color-grijsdonker);
+  }
+
+  /* Goud komt uit het logo van de Club van '78 en staat alleen op deze pagina. */
+  .nieuws, .kaart--ere, .citaat { --goud: #C9922F; border-left: 4px solid var(--goud); }
+
+  .nieuws {
+    display: grid;
+    gap: 1.25rem;
+    align-items: center;
+    justify-items: start;
+    padding: 1.5rem;
+    margin-bottom: var(--spacing-sectie);
+    border-radius: 0 var(--radius-vlak) var(--radius-vlak) 0;
+    background: var(--kleur-papier-op);
+  }
+  .nieuws-kop { font-size: 1.75rem; margin-block: 0.35rem 0.6rem; }
+  .nieuws strong { font-weight: 700; }
+  @media (min-width: 900px) { .nieuws { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; } }
+
+  .duo { display: grid; gap: 2rem; }
+  @media (min-width: 900px) {
+    .duo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  }
+  .duo--verantwoording { margin-top: 3rem; }
+  .beeld { margin: 0; }
+  .beeld figcaption { margin-top: 0.6rem; font-size: var(--text-klein); color: var(--color-grijsdonker); }
+
+  /* Kaarten -------------------------------------------------------------- */
+  .kaarten { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 800px) {
+    .kaarten--drie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kaarten--twee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kaart { padding: 1.5rem; border-radius: var(--radius-vlak); background: var(--color-wit); }
+  .kaart .kop-s { margin-bottom: 0.5rem; }
+  .kaart--wit .kop-s { margin-block: 0.3rem 0; }
+  .kaart--ere { background: var(--kleur-papier-op); border-radius: 0 var(--radius-vlak) var(--radius-vlak) 0; }
+  .ere-naam { font-size: 1.75rem; margin-block: 0.4rem 0.6rem; }
+
+  .citaat { margin: 2.5rem 0 0; padding-left: 1.5rem; }
+  .citaat p { font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem); line-height: 1.35; max-width: 40ch; }
+  .citaat cite { display: block; margin-top: 0.6rem; font-style: normal; font-size: var(--text-klein); color: var(--color-grijsdonker); }
+
+  /* Cijfers -------------------------------------------------------------- */
+  .cijfers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+  }
+  @media (min-width: 900px) { .cijfers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cijfers li { border-top: 3px solid var(--color-zwart); padding-top: 0.85rem; }
+  .cijfer-getal {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.6rem);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .cijfer-uitleg { font-size: var(--text-klein); color: var(--color-grijsdonker); }
+
+  .projecten { display: grid; column-gap: 3rem; }
+  @media (min-width: 1000px) { .projecten { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+
+  .bedragen { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+  .bedragen td { padding: 0.6rem 0.75rem 0.6rem 0; border-top: 1px solid var(--kleur-lijn-licht); vertical-align: top; }
+  .periode { width: 5.75rem; white-space: nowrap; color: var(--color-grijsdonker); font-size: var(--text-klein); }
+  .bedragen td.bedrag { padding-right: 0; }
+  .bedrag { text-align: right; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bedragen small { display: block; font-size: var(--text-klein); color: var(--color-grijsdonker); }
+  .bedragen .som td { border-top: 2px solid var(--color-zwart); font-weight: 700; }
+  .totaal {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--color-zwart);
+    font-weight: 700;
+  }
+
+  .potjes { padding: 1.5rem; border-radius: var(--radius-vlak); background: var(--kleur-papier-op); }
+  .potjes-datum { font-size: var(--text-klein); color: var(--color-grijsdonker); margin-block: 0.2rem 0.8rem; }
+  .potjes .bedragen { margin-top: 1rem; }
+
+  /* Aanmelden ------------------------------------------------------------ */
+  /* Niet onder de vaste menubalk vallen als iemand via de QR-code komt. */
+  #lid-worden { scroll-margin-top: 4.5rem; }
+
+  .aanmelden { display: grid; gap: 2rem; }
+  @media (min-width: 1000px) {
+    .aanmelden { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 3rem; align-items: start; }
+  }
+  .ledenkaart { padding: 1.75rem; border-radius: var(--radius-vlak); }
+  .ledenkaart > img { width: 100%; max-width: 17rem; }
+  .ledenkaart ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.9rem; color: var(--color-grijs); }
+  .qr { display: none; }
+  @media (min-width: 1000px) {
+    .qr { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; font-size: var(--text-klein); }
+    .qr img { width: 6.5rem; border-radius: var(--radius-klein); flex: none; }
+  }
+
+  .formulier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .formulier fieldset { display: grid; gap: 1.25rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .formulier legend { font-family: var(--font-smal); font-size: var(--text-kop-s); font-weight: 700; margin-bottom: 0.9rem; }
+  .veldrij { display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 640px) { .veldrij { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .veld[hidden], .veld-fout[hidden], .formulier-melding[hidden] { display: none; }
+  .veld textarea { min-height: 5rem; }
+
+  .akkoord { padding: 1.25rem; border-radius: var(--radius-vlak); background: var(--color-wit); gap: 0.75rem; }
+  .mandaat { font-size: var(--text-klein); line-height: 1.55; color: var(--color-grijsdonker); }
+  .vinkje { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; align-items: start; cursor: pointer; }
+  .vinkje input { width: 1.15rem; height: 1.15rem; min-height: 0; margin-top: 0.1rem; padding: 0; accent-color: var(--color-blauwdiep); }
+
+  .formulier-melding {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-klein);
+    background: var(--kleur-papier-diep);
+    font-size: var(--text-klein);
+    line-height: 1.55;
+  }
+  .lokveld { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .bestuur-mail { margin-top: 1.25rem; }
+  .bestuur-mail a { text-decoration: underline; text-underline-offset: 0.18em; }
+  .oprichting-kop { margin-block: 2.5rem 0.75rem; }
+  .tabel tr:last-child td { font-weight: 600; }
+  .colofon { margin-top: 2rem; font-size: var(--text-klein); color: var(--color-grijsdonker); }
+</style>
+
+<script>
+  import { ibanKlopt } from '../lib/iban';
+
+  type Invoer = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  const formulier = document.querySelector<HTMLFormElement>('[data-clubvan78]');
+  if (formulier) {
+    const melding = formulier.querySelector<HTMLElement>('[data-melding]')!;
+    const knop = formulier.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const soort = formulier.querySelector<HTMLSelectElement>('[name="soort"]')!;
+    const bedrijf = formulier.querySelector<HTMLElement>('[data-bedrijf]')!;
+    const bedrijfsnaam = bedrijf.querySelector('input')!;
+    const iban = formulier.querySelector<HTMLInputElement>('[name="iban"]')!;
+
+    const toon = (tekst: string) => {
+      melding.hidden = false;
+      melding.textContent = tekst;
+    };
+
+    const zetSoort = () => {
+      const isBedrijf = soort.value === 'Bedrijf';
+      bedrijf.hidden = !isBedrijf;
+      bedrijfsnaam.required = isBedrijf;
+      if (!isBedrijf) bedrijfsnaam.value = '';
+    };
+    soort.addEventListener('change', zetSoort);
+    zetSoort();
+
+    const controleer = (veld: Invoer) => {
+      if (veld === iban) iban.setCustomValidity(iban.value && !ibanKlopt(iban.value) ? 'IBAN klopt niet' : '');
+      const klopt = veld.checkValidity();
+      const fout = veld.closest('.veld')?.querySelector<HTMLElement>('[data-fout]');
+      if (fout) fout.hidden = klopt;
+      return klopt;
+    };
+    const velden = [...formulier.querySelectorAll<Invoer>('.veld input, .veld select, .veld textarea')];
+    for (const veld of velden) {
+      veld.addEventListener('blur', () => controleer(veld));
+      /* Een fout verdwijnt zodra hij is verbeterd, niet pas bij versturen. */
+      veld.addEventListener('input', () => {
+        if (veld.closest('.veld')?.querySelector('[data-fout]:not([hidden])')) controleer(veld);
+      });
+    }
+
+    formulier.addEventListener('submit', async (gebeurtenis) => {
+      gebeurtenis.preventDefault();
+      const fout = velden.filter((veld) => !controleer(veld))[0];
+      if (fout) {
+        toon('Er ontbreekt nog iets. De velden met een melding zijn nog niet in orde.');
+        fout.focus();
+        return;
+      }
+      if (!formulier.dataset.actief) {
+        toon('Alles is goed ingevuld, maar dit formulier is nog niet aangesloten. Er is niets verstuurd.');
+        return;
+      }
+
+      const { 'cf-turnstile-response': captcha, ...gegevens } = Object.fromEntries(new FormData(formulier));
+      if (!captcha) {
+        toon('Wacht even tot het vakje boven de verzendknop groen is en probeer het dan opnieuw.');
+        return;
+      }
+
+      knop.disabled = true;
+      toon('Bezig met versturen…');
+      let resultaat: { success?: boolean; bevestigd?: boolean } = {};
+      try {
+        const antwoord = await fetch('/api/clubvan78', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...gegevens, captcha }),
+        });
+        resultaat = await antwoord.json();
+      } catch {
+        /* Geen verbinding of geen JSON: hieronder afgehandeld als mislukt. */
+      }
+      knop.disabled = false;
+      /* Een captcha-antwoord is maar een keer geldig, ook als het misging. */
+      (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+
+      if (resultaat.success) {
+        formulier.reset();
+        zetSoort();
+        toon(
+          "Welkom bij de Club van '78! Je aanmelding is binnen. " +
+            (resultaat.bevestigd
+              ? 'Je krijgt een bevestiging per mail.'
+              : 'De bevestigingsmail kon niet worden verstuurd, maar je hoeft je niet opnieuw aan te melden.'),
+        );
+      } else {
+        toon('Versturen is niet gelukt. Probeer het later opnieuw of mail naar bestuur@clubvan78.nl.');
+      }
+    });
+  }
+</script>

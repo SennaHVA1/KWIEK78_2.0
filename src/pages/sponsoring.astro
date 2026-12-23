@@ -2,16 +2,16 @@
 /**
  * Sponsoring.
  *
- * Op de oude site waren dit drie pagina's: Allstars, Club van '78 en
- * bordsponsoring. Ze staan nu onder elkaar, maar wel als drie verschillende
- * verhalen, want dat zijn het ook:
+ * Wat op de oude site losse pagina's waren staat hier onder elkaar, maar wel
+ * als verschillende verhalen, want dat zijn het ook:
  *
  *   Bedrijven      een logo op het shirt of een bord langs het veld
- *   Club van '78   particulieren, 78 euro per jaar, bepalen zelf waar het heen gaat
  *   All Stars      particulieren, een bedrag per doelpunt van het eerste
  *   Minutenspel    25 euro voor een minuut, met een eigen pagina onder /club
  *
- * De laatste drie zijn geen sponsors met een logo maar mensen. Ze in hetzelfde
+ * De Club van '78 heeft een eigen pagina: /clubvan78.
+ *
+ * De laatste twee zijn geen sponsors met een logo maar mensen. Ze in hetzelfde
  * logoraster zetten was de reden dat de pagina niet klopte.
  *
  * DE FORMULIEREN ZIJN IN DEZE DEMO NIET ACTIEF. Na oplevering gaan ze naar
@@ -27,28 +27,22 @@ import { isActief } from '../lib/web3forms';
 const niveaus = getSponsorNiveaus();
 const sponsorcommissie = getContactpersoon('Sponsorcommissie');
 
-const gerealiseerd = [
-  { wat: 'Dug-outs', waar: 'langs het hoofdveld' },
-  { wat: 'De tribune', waar: 'aan de lange zijde' },
-  { wat: 'Het pannaveld', waar: 'naast het kunstgras' },
-  { wat: 'Meubilair', waar: 'in de kantine' },
-];
 ---
 
 <Basis
   titel="Sponsoring"
-  omschrijving="Sponsor worden van v.v. Kwiek '78: bedrijfssponsoring, de Club van '78, de All Stars en het minutenspel."
+  omschrijving="Sponsor worden van v.v. Kwiek '78: bedrijfssponsoring, de All Stars en het minutenspel."
 >
   <Paginakop
     foto="/images/club/thuiswedstrijd.webp"
     fotoPositie="center 40%"
     kicker="Steun de club"
     titel="Sponsoring"
-    intro="Er zijn vier manieren om mee te doen. Een voor bedrijven, en drie voor iedereen die Kwiek een warm hart toedraagt."
+    intro="Er zijn drie manieren om mee te doen. Een voor bedrijven, en twee voor iedereen die Kwiek een warm hart toedraagt."
   />
 
   <!-- ================================================================== -->
-  <!-- Vier wegen, in een oogopslag                                       -->
+  <!-- Drie wegen, in een oogopslag                                       -->
   <!-- ================================================================== -->
   <section class="vlak-wit keuze-sectie">
     <div class="omhulsel">
@@ -58,12 +52,6 @@ const gerealiseerd = [
           <h2 class="keuze-titel">Bedrijfssponsoring</h2>
           <p class="keuze-tekst">Een logo op het shirt, een bord langs het veld of de wedstrijdbal.</p>
           <a class="knop knop--rand" href="#bedrijven">Bekijk</a>
-        </li>
-        <li class="keuze keuze--uitgelicht">
-          <p class="keuze-wie">Voor iedereen</p>
-          <h2 class="keuze-titel">Club van '78</h2>
-          <p class="keuze-tekst">78 euro per jaar. De leden bepalen zelf waar het geld heen gaat.</p>
-          <a class="knop knop--primair" href="#club-van-78">Aanmelden</a>
         </li>
         <li class="keuze">
           <p class="keuze-wie">Voor iedereen</p>
@@ -78,6 +66,10 @@ const gerealiseerd = [
           <a class="knop knop--rand" href="#minutenspel">Bekijk</a>
         </li>
       </ul>
+      {/* Het id vangt oude links naar /sponsoring#club-van-78 op. */}
+      <p class="verwijzing" id="club-van-78">
+        Op zoek naar de <a href="/clubvan78">Club van '78</a>? Die heeft een eigen pagina.
+      </p>
     </div>
   </section>
 
@@ -157,146 +149,6 @@ const gerealiseerd = [
             Wedstrijdbal aanbieden
           </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="baan" aria-hidden="true"></div>
-
-  <!-- ================================================================== -->
-  <!-- Club van '78                                                       -->
-  <!-- ================================================================== -->
-  <section class="vlak-zwart sectie" id="club-van-78">
-    <div class="omhulsel">
-      <p class="kolom-kicker">78 euro per jaar</p>
-      <h2 class="kop-l club78-kop">Club van '78</h2>
-      <p class="club78-lead">
-        De club voor iedereen die Kwiek '78 een warm hart toedraagt.
-      </p>
-
-      <div class="club78">
-        <div class="club78-tekst lopende-tekst">
-          <p>
-            De Club van '78 is een eigen club binnen de vereniging. De leden brengen samen geld
-            bijeen en bepalen zelf waar dat binnen Kwiek in wordt geïnvesteerd. Twee keer per
-            jaar komt de club bij elkaar: eerst het formele deel, daarna gewoon bijpraten.
-          </p>
-          <p>
-            Iedereen kan meedoen. Spelende leden, niet-spelende leden, fans, familie.
-            Je betaalt 78 euro per jaar, dat wordt in november geïncasseerd.
-          </p>
-          <h3>Wat je ervoor terugkrijgt</h3>
-          <ul>
-            <li>Je stem in waar het geld heen gaat</li>
-            <li>Twee bijeenkomsten per jaar</li>
-            <li>Een jaarlijks uitje, georganiseerd door de feestcommissie</li>
-            <li>Je naam op het bord van de Club van '78 in de kantine</li>
-          </ul>
-        </div>
-
-        <aside class="gerealiseerd">
-          <p class="label">Hier ging het geld naartoe</p>
-          <ul>
-            {gerealiseerd.map((item) => (
-              <li>
-                <span class="gerealiseerd-wat">{item.wat}</span>
-                <span class="gerealiseerd-waar">{item.waar}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
-
-      <!-- Aanmeldformulier Club van '78 -->
-      <div class="formulierblok">
-        <h3 class="formulier-kop">Aanmelden voor de Club van '78</h3>
-        {!isActief('sponsoring') && (
-          <p class="demo-melding">
-            <span class="merk merk--afgelast">Demo</span>
-            Dit formulier is nog niet aangesloten en verstuurt niets.
-          </p>
-        )}
-
-        <form
-          class="formulier"
-          data-formulier
-          data-sleutel="sponsoring"
-          data-onderwerp="Aanmelding Club van '78"
-          data-bedankt="Bedankt voor je aanmelding voor de Club van '78! De sponsorcommissie neemt contact met je op."
-          novalidate
-        >
-          <div class="veldrij">
-            <div class="veld">
-              <label for="c78-voornaam">Voornaam</label>
-              <input type="text" id="c78-voornaam" name="voornaam" autocomplete="given-name" required />
-              <p class="veld-fout" data-fout hidden>Vul een voornaam in.</p>
-            </div>
-            <div class="veld">
-              <label for="c78-achternaam">Achternaam</label>
-              <input type="text" id="c78-achternaam" name="achternaam" autocomplete="family-name" required />
-              <p class="veld-fout" data-fout hidden>Vul een achternaam in.</p>
-            </div>
-          </div>
-
-          <div class="veldrij">
-            <div class="veld">
-              <label for="c78-adres">Adres</label>
-              <input type="text" id="c78-adres" name="adres" autocomplete="street-address" required />
-              <p class="veld-fout" data-fout hidden>Vul een adres in.</p>
-            </div>
-            <div class="veld">
-              <label for="c78-woonplaats">Woonplaats</label>
-              <input type="text" id="c78-woonplaats" name="woonplaats" autocomplete="address-level2" required />
-              <p class="veld-fout" data-fout hidden>Vul een woonplaats in.</p>
-            </div>
-          </div>
-
-          <div class="veldrij">
-            <div class="veld">
-              <label for="c78-email">E-mailadres</label>
-              <input type="email" id="c78-email" name="emailadres" autocomplete="email" required />
-              <p class="veld-fout" data-fout hidden>Vul een geldig e-mailadres in.</p>
-            </div>
-            <div class="veld">
-              <label for="c78-iban">Bankrekeningnummer</label>
-              <input
-                type="text"
-                id="c78-iban"
-                name="iban"
-                placeholder="NL00 BANK 0000 0000 00"
-                pattern="[A-Za-z]{2}[0-9]{2}\s?([A-Za-z0-9]\s?){10,26}"
-                required
-              />
-              <p class="veld-fout" data-fout hidden>Vul een geldig IBAN in.</p>
-            </div>
-          </div>
-
-          <div class="veld veld--halve">
-            <label for="c78-datum">Datum inschrijving</label>
-            <input type="date" id="c78-datum" name="datum" required />
-            <p class="veld-fout" data-fout hidden>Kies een datum.</p>
-          </div>
-
-          <div class="veld veld--vinkje">
-            <label class="vinkje">
-              <input type="checkbox" name="machtiging" required />
-              <span>
-                Ik verleen tot wederopzegging machtiging aan het bestuur van de Club van '78 om
-                jaarlijks 78 euro van bovengenoemde rekening af te schrijven. De eerste
-                afschrijving is eenmalig 78 euro, daarna volgt de incasso ieder jaar in november.
-              </span>
-            </label>
-            <p class="veld-fout" data-fout hidden>Zonder machtiging kunnen we de aanmelding niet verwerken.</p>
-          </div>
-
-          <div class="h-captcha" data-captcha="true" data-lang="nl"></div>
-
-          <p class="formulier-melding" data-melding role="status" hidden></p>
-
-          <div class="formulier-knoppen">
-            <button type="submit" class="knop knop--primair">Aanmelding versturen</button>
-          </div>
-        </form>
       </div>
     </div>
   </section>
@@ -490,7 +342,7 @@ const gerealiseerd = [
 </Basis>
 
 <style>
-  /* Vier wegen ----------------------------------------------------------- */
+  /* Drie wegen ----------------------------------------------------------- */
   .keuze-sectie { padding-block: clamp(2rem, 4vw, 3rem); }
   .keuzes {
     display: grid;
@@ -501,7 +353,7 @@ const gerealiseerd = [
     padding: 0;
   }
   @media (min-width: 640px) { .keuzes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .keuzes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .keuzes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   .keuze {
     display: grid;
@@ -511,10 +363,6 @@ const gerealiseerd = [
     border-radius: var(--radius-vlak);
     background: var(--kleur-papier-op);
   }
-  .keuze--uitgelicht { background: var(--color-zwart); color: var(--color-wit); }
-  .keuze--uitgelicht .keuze-tekst { color: var(--color-grijs); }
-  .keuze--uitgelicht .keuze-wie { color: var(--color-blauw); }
-
   .keuze-wie {
     font-family: var(--font-smal);
     font-size: var(--text-mini);
@@ -526,6 +374,8 @@ const gerealiseerd = [
   .keuze-titel { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.05; }
   .keuze-tekst { font-size: var(--text-klein); color: var(--color-grijsdonker); line-height: 1.5; }
   .keuze .knop { justify-self: start; margin-top: 0.6rem; }
+  .verwijzing { margin-top: 1.5rem; scroll-margin-top: 50vh; }
+  .verwijzing a { text-decoration: underline; text-underline-offset: 0.18em; }
 
   /* Gedeeld -------------------------------------------------------------- */
   .sectie-kop { margin-bottom: 0.6rem; }
@@ -592,20 +442,6 @@ const gerealiseerd = [
   .bord-inhoud { display: grid; justify-items: start; }
   .bord-tekst { max-width: 58ch; color: var(--color-grijsdonker); }
   .bord-inhoud .knop { margin-top: 1.5rem; }
-
-  /* Club van 78 ---------------------------------------------------------- */
-  .club78-kop { margin-bottom: 0.35rem; }
-  .club78-lead {
-    font-size: var(--text-groot);
-    color: var(--color-blauw);
-    margin-bottom: 2rem;
-  }
-  .club78 { display: grid; gap: 2.25rem; }
-  @media (min-width: 900px) {
-    .club78 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
-  }
-  .club78-tekst p, .club78-tekst li { color: var(--color-grijs); }
-  .club78-tekst h3 { color: var(--color-wit); }
 
   .gerealiseerd {
     padding: 1.5rem;

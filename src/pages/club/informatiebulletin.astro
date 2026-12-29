@@ -337,8 +337,8 @@ const telefoonSchoon = CLUBGEGEVENS.telefoon.replace(/\s/g, '');
                 {reeks.soort === 'zaal' && (
                   <div class="naschrift">
                     <p class="kleding">
-                      <span class="kleding-bedrag data">&euro;&nbsp;{contributie.kledingplan},-</span>
                       <span class="kleding-uitleg">Kledingplan per spelend lid, verwerkt in het basisbedrag.</span>
+                      <span class="kleding-bedrag data">&euro;&nbsp;{contributie.kledingplan},-</span>
                     </p>
                     <p class="contributie-uitleg">
                       De contributie wordt geincasseerd via onze contributiepartner NIKKI. Je
@@ -618,26 +618,22 @@ const telefoonSchoon = CLUBGEGEVENS.telefoon.replace(/\s/g, '');
     display: grid;
     gap: 0.9rem;
   }
+  /* Zelfde opbouw als een tabelregel: tekst links, bedrag rechts in de kolom. */
   .kleding {
     display: flex;
     align-items: baseline;
-    gap: 0.7rem;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
     padding-top: 1.1rem;
     border-top: 2px solid var(--color-blauw);
-  }
-  .kleding-bedrag {
-    font-family: var(--font-smal);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--color-blauw);
-  }
-  .kleding-uitleg {
     font-size: var(--text-klein);
     line-height: 1.45;
-    color: var(--color-wit);
-    max-width: 26ch;
+  }
+  .kleding-uitleg { color: var(--color-wit); }
+  .kleding-bedrag {
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-blauw);
   }
 
   .tarief { width: 100%; border-collapse: collapse; }

@@ -308,7 +308,7 @@ export function getTrainingenVoorTeam(team: { id: string; korteNaam: string; isJ
 
 /**
  * De contributie zoals die in het informatiebulletin staat: een basisbedrag
- * per leeftijdscategorie voor veld en zaal, plus de bijdrage voor het
+ * per leeftijdscategorie voor veld en zaal, inclusief de bijdrage voor het
  * kledingplan. Bedragen wijzigen per seizoen, de opbouw niet.
  */
 export function getContributie(): Contributie {

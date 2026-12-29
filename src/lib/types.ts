@@ -288,8 +288,8 @@ export type Video = {
 /**
  * Contributie, zoals die in het informatiebulletin staat.
  *
- * De bedragen zijn hele euro's per seizoen. Het kledingplan staat er los van:
- * dat is een vast bedrag bovenop de contributie, voor elk spelend lid.
+ * De bedragen zijn hele euro's per seizoen. Het kledingplan is een vast bedrag
+ * voor elk spelend lid en zit al in de basisbedragen verwerkt.
  */
 export type Contributietarief = {
   /** Leeftijdscategorie, bijvoorbeeld "O10 en O11". */
